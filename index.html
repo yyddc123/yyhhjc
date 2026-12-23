@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MD 游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/emulatorjs@4.0.8/data/emulator.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/emulatorjs@4.0.8/data/emulator.min.js"></script>
+</head>
+<body>
+
+  <div id="game-container">
+
+    <!-- 左右装饰 -->
+    <div class="decoration" id="left-dec"></div>
+    <div class="decoration" id="right-dec"></div>
+
+    <!-- 顶部工具栏 -->
+    <div id="toolbar">
+      <label for="rom-input" class="tool-btn">导入 ROM</label>
+      <input type="file" id="rom-input" accept=".bin,.mdx,.smd,.gen,.zip" hidden>
+      <button class="tool-btn" id="btn-reset" disabled>重启</button>
+      <button class="tool-btn" id="btn-full" disabled>全屏</button>
+      <span id="rom-name">未加载游戏</span>
+    </div>
+
+    <!-- 游戏画面 -->
+    <div id="game"></div>
+
+    <!-- 初始选择面板 -->
+    <div id="rom-picker">
+      <div class="picker-box">
+        <div class="picker-icon">🎮</div>
+        <label for="rom-input" class="rom-btn">选择 ROM 文件</label>
+        <p class="rom-tip">或直接把文件拖到页面上</p>
+        <p class="rom-tip">支持 .bin .mdx .smd .gen .zip</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="game.js"></script>
+
+</body>
+</html>

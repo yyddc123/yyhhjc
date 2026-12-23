@@ -1,0 +1,183 @@
+/* ===== 基础重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ===== 游戏容器 - 全屏居中 ===== */
+#game-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  background: #0a0a0a;
+  position: relative;
+}
+
+#game-container.dragging {
+  outline: 3px dashed #6a3fc0;
+  outline-offset: -8px;
+}
+
+/* ===== 装饰区域 - 左右两侧 ===== */
+.decoration {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: url(assets/Screenshot_20261223_171303.jpg) center center / cover no-repeat;
+  background-color: #111;
+  z-index: 0;
+  pointer-events: none;
+}
+
+#left-dec {
+  left: 0;
+}
+
+#right-dec {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+/* ===== 顶部工具栏 ===== */
+#toolbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: rgba(20, 22, 28, 0.92);
+  border-bottom: 1px solid #2f3442;
+  z-index: 100;
+}
+
+.tool-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #4b2d8f;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.tool-btn:hover:not(:disabled) {
+  background: #6a3fc0;
+}
+
+.tool-btn:disabled {
+  background: #3a3f4d;
+  color: #777;
+  cursor: not-allowed;
+}
+
+#rom-name {
+  margin-left: auto;
+  font-size: 13px;
+  color: #9aa0b0;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== 游戏画面 ===== */
+#game {
+  width: 100%;
+  height: 100%;
+  max-width: 960px;
+  aspect-ratio: 4 / 3;
+  background: #000;
+  z-index: 10;
+}
+
+/* ===== ROM 选择面板 ===== */
+#rom-picker {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.94);
+  z-index: 200;
+}
+
+.picker-box {
+  text-align: center;
+  padding: 40px 50px;
+  border: 2px dashed #3a3f4d;
+  border-radius: 12px;
+}
+
+.picker-icon {
+  font-size: 52px;
+  margin-bottom: 16px;
+}
+
+.rom-btn {
+  display: inline-block;
+  padding: 14px 36px;
+  background: #4b2d8f;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.rom-btn:hover {
+  background: #6a3fc0;
+  transform: translateY(-2px);
+}
+
+.rom-tip {
+  margin-top: 12px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* ===== 手机端适配 ===== */
+@media (max-width: 600px) {
+  #toolbar {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .tool-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+  #rom-name {
+    max-width: 100px;
+    font-size: 12px;
+  }
+  .picker-box {
+    padding: 24px 20px;
+    margin: 0 16px;
+  }
+  .picker-icon {
+    font-size: 40px;
+  }
+  .rom-btn {
+    padding: 12px 24px;
+    font-size: 15px;
+  }
+}
